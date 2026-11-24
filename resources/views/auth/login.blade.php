@@ -26,7 +26,7 @@
 
                             <span>
                                 @if (!$course?->isLoginable())
-                                    終了
+                                    🔓 利用不可
                                 @elseif ($days === null)
                                     🔓 利用可
                                 @else
@@ -51,7 +51,7 @@
                                     {{ old('course_id') == $course->id ? 'selected' : '' }}>
                                     {{ $course->course_name }}
                                     @if (!$course->isLoginable())
-                                        （終了）
+                                        （🔓 利用不可）
                                     @elseif ($days === null)
                                         （🔓 利用可）
                                     @else
