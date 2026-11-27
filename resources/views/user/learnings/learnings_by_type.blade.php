@@ -30,6 +30,8 @@
             //     5 => 'その他',
             // ];
 
+            // print_r($tags);
+
             $currentTypeId = $typeId ?? 4;
             $currentTag = $currentTag ?? 'all';
         @endphp
@@ -53,10 +55,10 @@
                     </li>
                 @endforeach --}}
                 @foreach ($tags as $key => $tag)
-                    @if ($tagCounts[$key] ?? 0)
-                        <li class="{{ (string) $currentTag === (string) $key ? 'active' : '' }}">
-                            <a href="{{ url()->current() }}?tag={{ $key }}">
-                                {{ $tag->name }} ({{ $tagCounts[$key] ?? 0 }})
+                    @if ($tagCounts[$tag->id] ?? 0)
+                        <li class="{{ (string) $currentTag === (string) $tag->id ? 'active' : '' }}">
+                            <a href="{{ url()->current() }}?tag={{ $tag->id }}">
+                                {{ $tag->name }} ({{ $tagCounts[$tag->id] ?? 0 }})
                             </a>
                         </li>
                     @endif
@@ -76,7 +78,7 @@
                 <div class="learning-container">
                     <div class="container-left">
                         {{-- <p class="learning-category">{{ $tagsMenu[$item->tag_id] ?? '未設定' }}</p> --}}
-                        <p class="learning-category">{{ $tags[$item->tag_id]->name ?? '未設定' }}</p>
+                        <p class="learning-category">{{ $tags[$item->tag_id - 1]->name ?? '未設定' }}</p>
 
                         <h3 class="learning-title">{{ $item->title }}</h3>
 

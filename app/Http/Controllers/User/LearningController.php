@@ -70,7 +70,8 @@ class LearningController extends Controller
             ->pluck('count', 'tag_id');
 
         // タグを取得
-        $tags = Tag::all();
+        $tags = Tag::where('is_show', 1)
+            ->orderBy('id', 'asc')->get();
 
         // 一覧取得
         $learnings = Learning::where('is_show', 1)
