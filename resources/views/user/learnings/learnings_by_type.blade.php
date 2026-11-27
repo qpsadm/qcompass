@@ -14,22 +14,23 @@
 
         <!-- カテゴリ/タグ変換 -->
         @php
-            $categories = [
-                1 => '参考書籍',
-                2 => '参考サイト',
-                3 => 'IT資格',
-                4 => '制作品',
-                5 => 'その他',
-            ];
-            $tagsMenu = [
-                'all' => 'すべて',
-                1 => 'WEB制作',
-                2 => 'WEBデザイン',
-                3 => 'プログラミング',
-                4 => 'OA',
-                5 => 'その他',
-            ];
-            $currentTypeId = $typeId ?? 0;
+            // $categories = [
+            //     1 => '参考書籍',
+            //     2 => '参考サイト',
+            //     3 => 'IT資格',
+            //     4 => '制作品',
+            //     5 => 'その他',
+            // ];
+            // $tagsMenu = [
+            //     'all' => 'すべて',
+            //     1 => 'WEB制作',
+            //     2 => 'WEBデザイン',
+            //     3 => 'プログラミング',
+            //     4 => 'OA',
+            //     5 => 'その他',
+            // ];
+
+            $currentTypeId = $typeId ?? 4;
             $currentTag = $currentTag ?? 'all';
         @endphp
 
@@ -38,10 +39,10 @@
             <ul>
                 <li class="{{ $currentTag === 'all' ? 'active' : '' }}">
                     <a href="{{ url()->current() }}">
-                        すべて ({{ $allCount }})
+                        All ({{ $allCount }})
                     </a>
                 </li>
-                @foreach ($tagsMenu as $key => $label)
+                {{-- @foreach ($tagsMenu as $key => $label)
                     @if ($key === 'all')
                         @continue
                     @endif
@@ -50,6 +51,15 @@
                             {{ $label }} ({{ $tagCounts[$key] ?? 0 }})
                         </a>
                     </li>
+                @endforeach --}}
+                @foreach ($tags as $key => $tag)
+                    @if ($tagCounts[$key] ?? 0)
+                        <li class="{{ (string) $currentTag === (string) $key ? 'active' : '' }}">
+                            <a href="{{ url()->current() }}?tag={{ $key }}">
+                                {{ $tag->name }} ({{ $tagCounts[$key] ?? 0 }})
+                            </a>
+                        </li>
+                    @endif
                 @endforeach
             </ul>
         </div>
@@ -65,7 +75,8 @@
             @forelse($learnings as $item)
                 <div class="learning-container">
                     <div class="container-left">
-                        <p class="learning-category">{{ $tagsMenu[$item->tag_id] ?? '未設定' }}</p>
+                        {{-- <p class="learning-category">{{ $tagsMenu[$item->tag_id] ?? '未設定' }}</p> --}}
+                        <p class="learning-category">{{ $tags[$item->tag_id]->name ?? '未設定' }}</p>
 
                         <h3 class="learning-title">{{ $item->title }}</h3>
 

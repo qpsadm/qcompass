@@ -61,6 +61,29 @@ class NewsController extends Controller
         $query = Announcement::where('status', 2)
             ->where('is_show', 1);
 
+        // 共通のベース条件（公開中のみ）
+        // ※ SoftDeletes 使用時は deleted_at IS NULL が自動付与されます
+        $baseQuery = $query;
+
+        // 1. 全体記事（main）の件数
+        $mainCount = (clone $baseQuery)
+            ->whereNull('course_id')
+            ->count();
+
+        // 2. 本講座記事（my）の件数
+        $myCount = $courseId
+            ? (clone $baseQuery)->where('course_id', $courseId)->count()
+            : 0;
+
+        // 3. 全て（all：全体 + 本講座）の件数
+        $allCount = $mainCount + $myCount;
+
+        $newsCounts = [
+            'all' => $allCount,
+            'main' => $mainCount,
+            'my' => $myCount,
+        ];
+
         if ($scope === 'main') {
             // 全体記事のみ
             $query->whereNull('course_id');
@@ -96,6 +119,7 @@ class NewsController extends Controller
 
         return view('user.news.news_list', [
             'announcements' => $announcements,
+            'newsCounts' => $newsCounts,
             'category'      => $scope,
             'categories'    => Category::all(),
             'search'        => $search,

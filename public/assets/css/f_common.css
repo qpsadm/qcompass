@@ -1198,7 +1198,17 @@ footer {
 
 .content-list .category p {
     width: 120px;
-    padding: 7px 0;
+    padding: 10px 0;
+    border-radius: 10px;
+    color: var(--text-color-3);
+    font-size: 16px;
+    text-align: center;
+}
+
+.content-list .category span {
+    display: inline-block;
+    width: 120px;
+    padding: 10px 0;
     border-radius: 10px;
     color: var(--text-color-3);
     font-size: 16px;
@@ -1211,6 +1221,15 @@ footer {
 
 .content-list .category .course-hon {
     background-color: #83BE85;
+}
+
+.content-list .category .cat {
+    background-color: var(--sub-color-3);
+}
+
+.content-list .category .agenda_cat {
+    width: 200px;
+    background-color: var(--sub-color-3);
 }
 
 .content-list .title {
@@ -1232,6 +1251,61 @@ footer {
     /* 線の太さ */
     transition: 0.1s;
 }
+
+
+/* お知らせ詳細のヘッダー */
+
+.info-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    /* background-color: var(--sub-color-2); */
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--main-color);
+    /* padding: 0px 20px; */
+}
+
+.info-header .category {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    gap: 20px;
+    color: var(--text-color-3);
+}
+
+.info-header .category .info-course,
+.info-header .category .info-cat,
+.info-header .info-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* width: 120px; */
+    margin: 0;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.info-header .category .info-course {
+    background-color: #83BE85;
+}
+
+.info-header .category .info-cat {
+    background-color: var(--sub-color-3);
+}
+
+@media screen and (max-width: 600px) {
+    .info-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 
 @media screen and (max-width: 768px) {
     .content-list tr {

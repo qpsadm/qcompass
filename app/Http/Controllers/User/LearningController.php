@@ -4,8 +4,10 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Learning;
 use Illuminate\Support\Facades\DB;
+
+use App\Models\Learning;
+use App\Models\Tag;
 
 class LearningController extends Controller
 {
@@ -46,7 +48,8 @@ class LearningController extends Controller
             abort(404);
         }
 
-        $typeString = $typeMap[$typeId];
+        // $typeString = $typeMap[$typeId];
+        $typeString = $typeId;
 
         // 🔑 typeId=4 のときだけ 9件
         $perPage = ($typeId === 4) ? 9 : 5;
@@ -66,11 +69,14 @@ class LearningController extends Controller
             ->groupBy('tag_id')
             ->pluck('count', 'tag_id');
 
+        // タグを取得
+        $tags = Tag::all();
+
         // 一覧取得
         $learnings = Learning::where('is_show', 1)
             ->where('type', $typeString)
 
-            // 🔍 キーワード検索
+            // キーワード検索
             ->when($keyword, function ($q) use ($keyword) {
                 $q->where(function ($qq) use ($keyword) {
                     $qq->where('title', 'like', "%{$keyword}%")
@@ -78,7 +84,7 @@ class LearningController extends Controller
                 });
             })
 
-            // 🏷 タグ絞り込み
+            // タグ絞り込み
             ->when(
                 $currentTag !== 'all',
                 fn($q) =>
@@ -109,6 +115,7 @@ class LearningController extends Controller
                 'learnings',
                 'typeId',
                 'breadcrumbTitle',
+                'tags',
                 'tagCounts',
                 'currentTag',
                 'allCount'

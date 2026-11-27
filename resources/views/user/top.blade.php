@@ -46,8 +46,8 @@
                 <h2>最新のアジェンダ</h2>
             </div>
             <div class="box-content">
-                <x-f_content_list :items="$agendas" title-field="agenda_name" link-route="user.agenda.info" param-name="id"
-                    :is-news="false" />
+                <x-f_content_list :items="$agendas" :isAgenda="true" title-field="agenda_name"
+                    link-route="user.agenda.info" param-name="id" :is-news="false" />
                 <div class="more-btn">
                     <a href="{{ route('user.agenda.agendas_list') }}">more</a>
                 </div>

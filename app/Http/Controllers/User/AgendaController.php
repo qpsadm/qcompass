@@ -81,6 +81,9 @@ class AgendaController extends Controller
             ->where('is_show', 1)
             ->whereIn('category_id', $accessibleCategoryIds);
 
+        // 全件数
+        $allCount = $query->count();
+
         // カテゴリ指定
         if ($categoryId && in_array($categoryId, $accessibleCategoryIds)) {
             $query->where('category_id', $categoryId);
@@ -118,6 +121,7 @@ class AgendaController extends Controller
 
         return view('user.agenda.agendas_list', [
             'agendas' => $agendas,
+            'allCount' => $allCount,
             'categories' => $categories,
             'selectedCategoryId' => $categoryId,
             'selectedCategoryName' => $selectedCategoryName,

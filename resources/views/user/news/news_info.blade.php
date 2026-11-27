@@ -12,6 +12,7 @@
         <!-- ページタイトル（検索フォームなし） -->
         <x-f_page_title :search="false" title="{{ $announcement->title }}" />
 
+
         <!-- コンテンツ詳細（文字サイズ変更対象） -->
         <div
             class="page-content
@@ -20,6 +21,22 @@
             @case(2) font-medium @break
             @case(3) font-large @break
         @endswitch">
+
+            <div class="info-header">
+                <div class="category">
+                    @if ($announcement->course_id)
+                        <div class="info-course">本講座</div>
+                    @else
+                        <div class="info-course">全体</div>
+                    @endif
+                    <div class="info-cat">{{ $announcement->type->type_name }}</div>
+                </div>
+
+                <div class="info-date">{{ optional($announcement->updated_at)->format('Y年m月d日 H:i') ?? '' }}</div>
+            </div>
+
+
+            {{-- 投稿内容 --}}
             <div>{!! $announcement->content !!}</div>
         </div>
 

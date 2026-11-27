@@ -4,6 +4,7 @@
     'linkRoute' => 'user.news.news_info', // デフォルトルート
     'paramName' => 'announcement', // デフォルトのルートパラメータ名
     'isNews' => false,
+    'isAgenda' => false,
 ])
 
 <div class="content-list">
@@ -47,10 +48,25 @@
                         $categorySlug = $item->type?->slug ?? 'default';
                     @endphp
                     <td class="category">
-                        <p
+                        <span
                             class="category-{{ $categorySlug }} {{ $courseName === '本講座' ? 'course-hon' : 'course-all' }}">
                             {{ $courseName }}
+                        </span>
+                        <span class="category-{{ $categorySlug }} cat }}">
+                            {{ $item->type->type_name }}
+                        </span>
+                    </td>
+                    {{-- <td class="category">
+                        <p class="category-{{ $categorySlug }} cat }}">
+                            {{ $item->type->type_name }}
                         </p>
+                    </td> --}}
+                @elseif($isAgenda)
+                    {{-- agendas list --}}
+                    <td class="category">
+                        <span class="agenda_cat">
+                            {{ $item->category?->name }}
+                        </span>
                     </td>
                 @endif
 

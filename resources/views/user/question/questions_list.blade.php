@@ -13,7 +13,7 @@
         <x-f_page_title title="質疑応答一覧" :search="true" :searchName="'keyword'" :searchPlaceholder="'キーワード検索'" />
 
         <!-- カテゴリ一覧 -->
-        <x-f_category_list type="question" :tags="$tags" />
+        <x-f_category_list type="question" :tags="$tags" :allCount="$allCount" :tagCounts="$tagCounts" />
 
         <!-- ハイライト -->
         @php
