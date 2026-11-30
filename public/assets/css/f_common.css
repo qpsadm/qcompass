@@ -1198,20 +1198,20 @@ footer {
 
 .content-list .category p {
     width: 120px;
-    padding: 10px 0;
+    padding: 10px;
     border-radius: 10px;
     color: var(--text-color-3);
-    font-size: 16px;
+    font-size: 12px;
     text-align: center;
 }
 
 .content-list .category span {
     display: inline-block;
     width: 120px;
-    padding: 10px 0;
+    padding: 10px;
     border-radius: 10px;
     color: var(--text-color-3);
-    font-size: 16px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -1229,6 +1229,7 @@ footer {
 
 .content-list .category .agenda_cat {
     width: 200px;
+    padding: 10px;
     background-color: var(--sub-color-3);
 }
 
