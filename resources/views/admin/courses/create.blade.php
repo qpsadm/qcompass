@@ -198,7 +198,8 @@
 
                         {{-- 日報送信先 --}}
                         <tr class="border-b">
-                            <th class="w-1/4 px-4 py-2 bg-gray-100 text-right font-medium">日報送信先</th>
+                            <th class="w-1/4 px-4 py-2 bg-gray-100 text-right font-medium">日報送信先 <span
+                                    class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded">必須</span></th>
                             <td class="px-4 py-2">
                                 <input type="email" name="mail_address" value="{{ old('mail_address') }}"
                                     class="border rounded px-3 py-2 w-80">
