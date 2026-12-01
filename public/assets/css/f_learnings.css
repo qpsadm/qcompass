@@ -4,7 +4,7 @@
 ------------------------------------- */
 .list-container,
 .info-container {
-    max-width: 1000px;
+    /* max-width: 1000px; */
     margin-bottom: 50px;
     font-weight: 400;
     font-size: var(--font-size);
@@ -13,28 +13,48 @@
 }
 
 .learning-container {
+    width: 100%;
     display: flex;
-    gap: 30px;
+    gap: 40px;
     align-items: flex-start;
     margin-bottom: 50px;
-    padding-bottom: 50px;
-    border-bottom: 1px dashed var(--text-color-1);
+    /* padding-bottom: 50px; */
+    /* border-bottom: 1px dashed var(--text-color-1); */
+
+    background-color: var(--sub-color-2);
+    padding: 20px 40px;
+    border-radius: 10px;
+    /* border: 1px dashed var(--text-color-1); */
 }
 
 .container-left {
     flex: 1;
 }
 
-.learning-category {
-    /* width: 180px; */
-    width: 160px;
-    margin-bottom: 10px;
-    padding: 3px 5px;
+.learning-cats {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.learning-category, .learning-level {
+    display: flex;
+    align-items: center;
+    /* width: 200px; */
+    /* margin-bottom: 10px; */
+    padding: 5px 15px;
     border-radius: 10px;
     background-color: #83BE85;
     color: var(--text-color-3);
-    font-size: 12px;
+    font-size: 16px;
     text-align: center;
+}
+
+.learning-level {
+    background-color: var(--sub-color-3);
 }
 
 .learning-title {
@@ -44,13 +64,14 @@
 }
 
 .learning-description {
+    min-height: 120px;
     margin-bottom: 25px;
 }
 
 .learning-url,
 .info-table td.url {
-    color: var(--sub-color-3);
-    text-decoration: underline;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .learning-url:hover,
@@ -58,8 +79,28 @@
     color: var(--accent-color);
 }
 
+.learning-url a {
+    display: flex;
+    justify-content: flex-end;
+    /* border: 1px solid var(--main-color); */
+    background-color: var(--main-color);
+    padding: 10px 20px;
+
+    font-size: 16px;
+    color: var(--text-color-3);
+    border-radius: 10px;
+    /* color: var(--main-color); */
+    /* text-decoration: underline;
+    text-underline-offset: 4px; */
+}
+
+.learning-url a:hover {
+    background-color: var(--accent-color);
+}
+
 .learning-img {
     width: 250px;
+    /* width: 40%; */
 }
 
 @media screen and (max-width: 1000px) {
@@ -68,11 +109,13 @@
     }
 
     .learning-container .container-left {
+        width: 100%;
         order: 2;
     }
 
     .learning-container .learning-img {
         order: 1;
+        display: none;
     }
 }
 

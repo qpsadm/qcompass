@@ -1174,7 +1174,7 @@ footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 15px 20px;
+    gap: 15px 10px;
     padding-bottom: 15px;
     border-bottom: dashed 1px var(--placeholder-color);
 }
@@ -1197,38 +1197,41 @@ footer {
 }
 
 .content-list .category p {
-    width: 120px;
+    width: 140px;
     padding: 10px;
     border-radius: 10px;
     color: var(--text-color-3);
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
 }
 
 .content-list .category span {
     display: inline-block;
-    width: 120px;
+    width: 140px;
     padding: 10px;
     border-radius: 10px;
     color: var(--text-color-3);
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
 }
 
 .content-list .category .course-all {
     background-color: #c59cff;
+    margin-right: 4px;
 }
 
 .content-list .category .course-hon {
     background-color: #83BE85;
+    margin-right: 4px;
 }
 
 .content-list .category .cat {
     background-color: var(--sub-color-3);
+    margin-right: 10px;
 }
 
 .content-list .category .agenda_cat {
-    width: 200px;
+    width: 240px;
     padding: 10px;
     background-color: var(--sub-color-3);
 }

@@ -127,10 +127,11 @@
                             <li><a class="home" href="{{ route('user.top') }}">ホーム</a></li>
                             <li><a class="news" href="{{ route('user.news.news_list') }}">お知らせ</a></li>
                             <li><a class="agenda" href="{{ route('user.agenda.agendas_list') }}">アジェンダ</a></li>
-                            <li><a class="study" href="{{ route('user.quizzes.index') }}">学習支援</a></li>
+                            <li><a class="study"
+                                    href="{{ route('user.learnings.learnings_by_type', ['type' => 4]) }}">講習支援</a></li>
                             <ul>
-                                <li class="{{ request()->routeIs('user.quizzes.*') ? 'active' : '' }}"><a
-                                        href="{{ route('user.quizzes.index') }}">クイズ</a></li>
+                                {{-- <li class="{{ request()->routeIs('user.quizzes.*') ? 'active' : '' }}"><a
+                                        href="{{ route('user.quizzes.index') }}">クイズ</a></li> --}}
                                 <li><a href="{{ route('user.learnings.learnings_by_type', ['type' => 4]) }}">制作品紹介</a>
                                 </li>
                                 <li><a href="{{ route('user.learnings.learnings_by_type', ['type' => 3]) }}">IT資格</a>

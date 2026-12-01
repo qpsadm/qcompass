@@ -78,9 +78,19 @@
                 <div class="learning-container">
                     <div class="container-left">
                         {{-- <p class="learning-category">{{ $tagsMenu[$item->tag_id] ?? '未設定' }}</p> --}}
-                        <p class="learning-category">{{ $tags[$item->tag_id - 1]->name ?? '未設定' }}</p>
-
                         <h3 class="learning-title">{{ $item->title }}</h3>
+                        <div class="learning-cats">
+                            <span class="learning-category">{{ $tags[$item->tag_id - 1]->name ?? '未設定' }} </span>
+
+                            @php
+                                $level_name = [
+                                    '1' => '初級',
+                                    '2' => '中級',
+                                    '3' => '上級',
+                                ];
+                            @endphp
+                            <span class="learning-level">{{ $level_name[$item->level] }} </span>
+                        </div>
 
                         <p class="learning-description">
                             {!! nl2br(e($item->description)) !!}
