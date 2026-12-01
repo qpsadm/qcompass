@@ -44,8 +44,8 @@ class LearningController extends Controller
 
         // --- ソート ---
         $sortable = ['id', 'title', 'level', 'type', 'tag_id', 'updated_at'];
-        $sort = $request->get('sort', 'id');
-        $direction = $request->get('direction', 'asc');
+        $sort = $request->get('sort', 'updated_at');
+        $direction = $request->get('direction', 'desc');
 
         if (!in_array($sort, $sortable)) {
             $sort = 'id';
