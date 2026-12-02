@@ -20,10 +20,14 @@
                 <h2>本講座のお知らせ</h2>
             </div>
             <div class="box-content">
-                <x-f_content_list :items="$courseAnnouncements" :is-news="true" />
-                <div class="more-btn">
-                    <a href="{{ route('user.news.my_news') }}">more</a>
-                </div>
+                @if ($courseAnnouncements)
+                    <x-f_content_list :items="$courseAnnouncements" :is-news="true" />
+                    <div class="more-btn">
+                        <a href="{{ route('user.news.my_news') }}">more</a>
+                    </div>
+                @else
+                    <p>該当する新着情報はありません</p>
+                @endif
             </div>
         </div>
 
@@ -33,10 +37,15 @@
                 <h2>全体のお知らせ</h2>
             </div>
             <div class="box-content">
-                <x-f_content_list :items="$globalAnnouncements" :is-news="true" />
-                <div class="more-btn">
-                    <a href="{{ route('user.news.main_news') }}">more</a>
-                </div>
+                @if ($globalAnnouncements)
+                    <x-f_content_list :items="$globalAnnouncements" :is-news="true" />
+                    <div class="more-btn">
+                        <a href="{{ route('user.news.main_news') }}">more</a>
+                    </div>
+                @else
+                    <p>該当する新着情報はありません</p>
+                @endif
+
             </div>
         </div>
 
@@ -46,11 +55,15 @@
                 <h2>最新のアジェンダ</h2>
             </div>
             <div class="box-content">
-                <x-f_content_list :items="$agendas" :isAgenda="true" title-field="agenda_name"
-                    link-route="user.agenda.info" param-name="id" :is-news="false" />
-                <div class="more-btn">
-                    <a href="{{ route('user.agenda.agendas_list') }}">more</a>
-                </div>
+                @if ($agendas)
+                    <x-f_content_list :items="$agendas" :isAgenda="true" title-field="agenda_name"
+                        link-route="user.agenda.info" param-name="id" :is-news="false" />
+                    <div class="more-btn">
+                        <a href="{{ route('user.agenda.agendas_list') }}">more</a>
+                    </div>
+                @else
+                    <p>該当するアジェンダはありません</p>
+                @endif
             </div>
         </div>
 
@@ -76,12 +89,16 @@
                     <h2>最新の求人情報</h2>
                 </div>
                 <div class="box-content">
-                    <x-f_content_list :items="$jobs" link-route="user.job.job_offers_info" param-name="id"
-                        :is-news="false" />
-                    <div class="more-btn">
-                        <a href="{{ route('user.job.job_offers_list') }}">more</a>
-                    </div>
+                    @if ($jobs)
+                        <x-f_content_list :items="$jobs" link-route="user.job.job_offers_info" param-name="id"
+                            :is-news="false" />
+                        <div class="more-btn">
+                            <a href="{{ route('user.job.job_offers_list') }}">more</a>
+                        </div>
                 </div>
+            @else
+                <p>該当する求人情報はありません</p>
+                @endif
             </div>
         </div>
     </div>
