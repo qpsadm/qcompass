@@ -68,10 +68,14 @@
     margin-bottom: 25px;
 }
 
-.learning-url,
-.info-table td.url {
+.learning-url {
     display: flex;
     justify-content: flex-end;
+}
+
+.info-table td.url {
+    display: flex;
+    justify-content: flex-start;
 }
 
 .learning-url:hover,
